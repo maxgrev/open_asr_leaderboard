@@ -21,6 +21,8 @@ MODEL_ID_2B=CohereLabs/cohere-transcribe-2.0
 MODEL_REVISION_2B=2562dea0dd1c526a942d5e5c2b53a2af53d8b401
 MODEL_ID_KIRINKI_GLOBAL=FeanorLabs/Kirinki-Global
 MODEL_REVISION_KIRINKI_GLOBAL=a112f54a977b87a5651b0b7d1cfc163b463cbabc
+MODEL_ID_2B_NORDIC=mortenfc/cohere-transcribe-2-nordic
+MODEL_REVISION_2B_NORDIC=67ca07f399e8734528795538fdce814a9088f018
 
 # Prompt language; `auto` lets the model detect it. References are always
 # normalized with the dataset's language (fourth field of the dataset entries below).
@@ -62,6 +64,12 @@ model_settings() {
             MODEL_REVISION=$MODEL_REVISION_KIRINKI_GLOBAL
             # Checkpoint ships exact FP16 LUT-quantized weights (no fp8_scales.safetensors).
             MODEL_PRECISION=fp16
+            MODEL_USE_FP8=${USE_FP8:-0}
+            ;;
+        2b-nordic)
+            MODEL_ID=$MODEL_ID_2B_NORDIC
+            MODEL_REVISION=$MODEL_REVISION_2B_NORDIC
+            # Root checkpoint ships BF16 weights only (no fp8_scales.safetensors).
             MODEL_USE_FP8=${USE_FP8:-0}
             ;;
         *) echo "Unknown model label: $1" >&2; return 2 ;;

@@ -22,6 +22,7 @@ build time; the TensorRT engines are built on the job's GPU on first use.
 |---|---|---|---|
 | `0.5b` | `MODEL_ID_05B` @ `MODEL_REVISION_05B` | BF16 decoder, FP8-linear encoder | 0.46B |
 | `2b` | `MODEL_ID_2B` @ `MODEL_REVISION_2B` | BF16 decoder, FP8-linear encoder | 2.15B |
+| `2b-nordic` | `MODEL_ID_2B_NORDIC` @ `MODEL_REVISION_2B_NORDIC` | BF16 decoder, BF16 encoder | 2.15B |
 | `kirinki-global` | `MODEL_ID_KIRINKI_GLOBAL` @ `MODEL_REVISION_KIRINKI_GLOBAL` | FP16 decoder, FP16 encoder | 0.44B |
 
 The repositories and revisions are set in [config.sh](config.sh); results are
